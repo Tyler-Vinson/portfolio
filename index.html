@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<head class="page-head"><meta name="viewport" content="width=device-width, initial-scale=1"><title class="page-title">Tyler Vinson Portfolio</title><link class="stylesheet-link" rel="stylesheet" href="portfolio.css"></head>
+<head class="page-head"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title class="page-title">Tyler Vinson Portfolio</title><link class="stylesheet-link" rel="stylesheet" href="portfolio.css"></head>
 <body class="page">
     <header class="mac-menubar">
         <nav class="mac-menu" aria-label="Main navigation">
             <a class="mac-brand" href="#top" aria-label="Tyler Vinson home"><img src="photos/ky v.svg" alt=""><strong>Tyler Vinson</strong></a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
+            <a href="#window-one" data-window="window-one">About</a>
+            <a href="#window-four" data-window="window-four">Projects</a>
+            <a href="#window-three" data-window="window-three">Skills</a>
+            <a href="#window-two" data-window="window-two">Contact</a>
         </nav>
         <div class="mac-status">
             <div class="top-row-icons" aria-label="System controls">
@@ -24,7 +24,7 @@
         <button class="links" type="button" data-window="window-one"><img src="photos/folder.png" alt="Folder"><span>About Me</span></button>
         <button class="links" type="button" data-window="window-two"><img src="photos/folder.png" alt="Folder"><span>Contact</span></button>
         <button class="links" type="button" data-window="window-three"><img src="photos/folder.png" alt="Folder"><span>Skills</span></button>
-        <button class="links" type="button" data-window="window-four"><img src="photos/folder.png" alt="folder"><span>Projects</span></button>
+        <button class="links" type="button" data-window="window-five"><img src="photos/safari.png" alt=""><span>The Abandoned Internet Museum</span></button>
     </section>
     <section class="info-window" id="window-one" hidden>
         <header class="info-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close First Link" title="Close">×</button><button class="window-control minimize-window" type="button" aria-label="Minimize First Link" title="Minimize"> </button><button class="window-control maximize-window" type="button" aria-label="Maximize First Link" title="Maximize">+</button></div><span>About Me</span></header>
@@ -48,8 +48,18 @@ I hope to use the skills I learned at Base Camp to propel me into IT.</p></div>
         <div class="info-content"><h2>My Technical Skills</h2><p>1. Python</p><p>2. SQL</p><p>3. HTML</p><p>4. CSS</p><p>5. JavaScript</p><p>6. React</p><p>7. Django</p><p>8. Java</p><p>9. Spring</p><p>10. Git</p></div>
     </section>
     <section class="info-window" id="window-four" hidden>
-        <header class="info-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close Fourth Link" title="Close">×</button><button class="window-control minimize-window" type="button" aria-label="Minimize Fourth Link" title="Minimize">−</button><button class="window-control maximize-window" type="button" aria-label="Maximize Fourth Link" title="Maximize">+</button></div><span>#mewhenimaplaceholder</span></header>
-        <div class="info-content"><h2>placeholder</h2><p>hi</p></div>
+        <header class="info-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close Projects" title="Close">×</button><button class="window-control minimize-window" type="button" aria-label="Minimize Projects" title="Minimize">−</button><button class="window-control maximize-window" type="button" aria-label="Maximize Projects" title="Maximize">+</button></div><span>Projects</span></header>
+        <div class="info-content">
+            <h2>Featured Projects</h2>
+            <button class="project-launch" type="button" data-window="window-five">
+                <img src="photos/safari.png" alt="">
+                <span class="project-launch-copy"><strong>The Abandoned Internet Museum</strong><span>Open interactive project</span></span>
+            </button>
+        </div>
+    </section>
+    <section class="info-window app-window" id="window-five" hidden>
+        <header class="info-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close The Abandoned Internet Museum" title="Close">×</button><button class="window-control minimize-window" type="button" aria-label="Minimize The Abandoned Internet Museum" title="Minimize">−</button><button class="window-control maximize-window" type="button" aria-label="Maximize The Abandoned Internet Museum" title="Maximize">+</button></div><span>The Abandoned Internet Museum</span></header>
+        <div class="info-content"><iframe title="The Abandoned Internet Museum" src="https://tyler-vinson.github.io/react-unit-project/" loading="lazy" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </section>
     <nav class="dock" aria-label="Quick access">
         <div class="finder-launcher">
@@ -96,6 +106,16 @@ I hope to use the skills I learned at Base Camp to propel me into IT.</p></div>
         const linkButtons = document.querySelectorAll('.links');
         let topWindowLayer = 10;
 
+        document.querySelectorAll('.mac-menu [data-window]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const infoWindow = document.querySelector(`#${link.dataset.window}`);
+                infoWindow.hidden = false;
+                infoWindow.classList.remove('minimized');
+                infoWindow.style.zIndex = ++topWindowLayer;
+            });
+        });
+
         linkButtons.forEach((button) => {
             let draggingIcon = false;
             let movedIcon = false;
@@ -109,6 +129,7 @@ I hope to use the skills I learned at Base Camp to propel me into IT.</p></div>
                 }
                 const infoWindow = document.querySelector(`#${button.dataset.window}`);
                 infoWindow.hidden = false;
+                infoWindow.classList.remove('minimized');
                 infoWindow.style.zIndex = ++topWindowLayer;
             });
 
@@ -144,6 +165,15 @@ I hope to use the skills I learned at Base Camp to propel me into IT.</p></div>
 
             button.addEventListener('pointercancel', () => {
                 draggingIcon = false;
+            });
+        });
+
+        document.querySelectorAll('.project-launch').forEach((button) => {
+            button.addEventListener('click', () => {
+                const infoWindow = document.querySelector(`#${button.dataset.window}`);
+                infoWindow.hidden = false;
+                infoWindow.classList.remove('minimized');
+                infoWindow.style.zIndex = ++topWindowLayer;
             });
         });
 
@@ -243,5 +273,6 @@ I hope to use the skills I learned at Base Camp to propel me into IT.</p></div>
                 dragging = false;
             });
         });
+
     </script>
 </body>
