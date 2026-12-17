@@ -233,6 +233,10 @@ body {
 	object-fit: cover;
 }
 
+.photos-button img {
+	object-position: 23% center;
+}
+
 .dock-link:hover {
 	background: rgba(255, 255, 255, 0.16);
 	transform: translateY(-7px) scale(1.12);
